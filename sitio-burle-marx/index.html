@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Guia do Sítio Burle Marx</title>
+<meta name="claude:search" content="Mapa interativo e visita guiada do Sítio Roberto Burle Marx, em Barra de Guaratiba, no Rio. Mostra 15 pontos numerados num mapa desenhado em verde e azul; cada um traz a história, o que observar e um botão que abre o ponto no Google Maps ou no Mapas da Apple. Inclui a mostra ABERTO 6. Guia de museu, audioguia, roteiro a pé.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#10261c;--paper:#fff;--leaf:#a9d18e;--deep:#0f5a3a;--water:#1c62c9;--sun:#ffc21a;--clay:#d9512c;--soft:#eef5e6;--mut:#47604f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:18px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,.num,button,.btn{font-family:Outfit,system-ui,sans-serif}
+button,.btn{font-size:16px;font-weight:600;min-height:46px;border:0;border-radius:12px;padding:8px 14px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--deep);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:19px;line-height:1.1;margin:0;flex:1;font-weight:600}
+header button{background:transparent;color:#fff;min-height:44px;padding:6px 11px}
+header button[aria-pressed=true]{background:#fff;color:var(--deep)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#map{position:relative;flex:0 0 44%;background:#e7e3d6;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#map>svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;padding:0;background:none;min-height:0}
+.pin b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:15px;line-height:1}
+.pin.seen b{background:#4b6b58}
+.pin[aria-current=true]{z-index:5}.pin[aria-current=true] b{width:40px;height:40px;background:var(--sun);color:var(--ink);border-color:var(--ink);font-size:19px}
+#ctl{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:6}
+#ctl button{width:46px;height:46px;padding:0;background:#fff;font-size:24px;box-shadow:0 1px 4px #0005}
+#here{position:absolute;left:10px;bottom:10px;z-index:6;background:#fff;box-shadow:0 1px 4px #0005}
+#here[aria-pressed=true]{background:var(--water);color:#fff}
+#msg{position:absolute;left:10px;right:66px;top:10px;z-index:6;background:var(--ink);color:#fff;border-radius:12px;padding:9px 13px;font-size:16px;line-height:1.35}
+#osm{position:absolute;right:4px;bottom:3px;font-size:13px;line-height:1.2;background:#ffffffd9;color:var(--ink);padding:2px 5px;border-radius:4px}
+#sheet{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+#card{flex:1;overflow-y:auto;padding:14px 18px 20px;overscroll-behavior:contain}
+.top{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:700;font-size:21px}
+h2{font-size:25px;line-height:1.1;margin:0;font-weight:600}
+h3{font-size:19px;margin:20px 0 4px;font-weight:600}
+p{margin:8px 0;max-width:62ch}
+.lead{font-size:20px;line-height:1.42}
+.meta{font-size:16px;color:var(--mut);margin:3px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.look{background:var(--soft);margin:18px -18px 0;padding:4px 18px 14px}
+.look ul,.panel ul{padding-left:22px;margin:6px 0}li{margin:6px 0}
+.art{background:var(--water);color:#fff;margin:0 -18px;padding:4px 18px 14px}
+.src{font-size:15px;color:var(--mut);margin-top:16px}a{color:#0f4fa8}
+nav{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #d5dfcf;background:#fff}
+nav button{min-height:52px;font-size:17px;line-height:1.15}
+#next{background:var(--deep);color:#fff}
+.panel{position:absolute;inset:0;background:#fff;z-index:10;overflow-y:auto;padding:16px 18px 40px}
+.panel h2{font-size:28px;margin:6px 0}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #d5dfcf;padding:10px 0;font-size:18px;font-weight:500;justify-content:stretch}
+.row .num{width:38px;height:38px;font-size:17px}.row small{font:15px/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--mut);display:block}
+@media(min-width:760px){main{flex-direction:row}#map{flex:1 1 56%}#sheet{flex:0 0 min(44%,520px)}.panel>*{max-width:720px;margin-inline:auto}}
+</style></head><body>
+<header><h1>Sítio Burle Marx</h1>
+<button id="tMap" aria-pressed="true">Mapa</button><button id="tList" aria-pressed="false">Pontos</button><button id="tArt" aria-pressed="false">ABERTO 6</button></header>
+<main>
+<section id="map" aria-label="Mapa do Sítio"><svg id="svg" aria-hidden="true"><g id="g"></g><g id="ov"></g></svg><div id="pins"></div>
+<div id="msg" role="status" hidden></div>
+<div id="ctl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">&minus;</button><button id="fit" aria-label="Ver o mapa inteiro"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 7V2h5M15 2h5v5M20 15v5h-5M7 20H2v-5"/></svg></button></div>
+<button id="here" aria-pressed="false"></button>
+<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></section>
+<section id="sheet"><article id="card" tabindex="-1"></article><nav><button id="prev">Voltar</button><button id="next">Próximo</button></nav></section>
+<section id="pList" class="panel" hidden></section>
+<section id="pArt" class="panel" hidden>
+<h2>ABERTO 6, a mostra em cartaz</h2>
+<p class="lead">ABERTO é uma exposição de arte que ocupa casas e lugares de arquitetura marcante. A sexta edição, a primeira no Rio, espalhou cerca de 120 obras de 66 artistas pelo Sítio.</p>
+<p>Fica até 14 de fevereiro de 2027, de quarta a domingo, das 9h às 17h. O site da mostra dá a última entrada às 15h; a Forbes informa 15h30. Na dúvida, vale a hora mais cedo.</p>
+<p>A curadoria é de Filipe Assis, Kiki Mazzucchelli e Claudia Moreira Salles, com Lauro Cavalcanti como convidado. O percurso tem quatro núcleos: Jardim de Esculturas, Residência, Cozinha de Pedra e Ateliê.</p>
+<h3>Onde está cada obra que a imprensa localizou</h3><div id="artRows"></div>
+<h3>O que ainda falta saber</h3>
+<p>Nenhuma fonte consultada diz em que parte do terreno fica o Jardim de Esculturas, nem lista obra por obra. Para o resto, siga as placas e a equipe da mostra.</p>
+<h3>Os 66 nomes</h3><p>Abdias Nascimento, Adriana Varejão, Afonso Tostes, Agrade Camiz, Alexandre da Cunha, Amélia Toledo, Ana Cláudia Almeida, Anderson Borba, Angelo Venosa, Antonio Tarsis, Ascânio MMM, Ayla Tavares, Barrão, Beatriz Milhazes, Beth Jobim, Dalton Paula, Daniel Jorge, Daniel Steegmann Mangrané, Eduardo Berliner, Efrain Almeida, Elian Almeida, Erika Verzutti, Ernesto Neto, Fernanda Galvão, Heloisa Franco, Ivens Machado, Janaina Tschäpe, João Modé, Josi, Julia Kater, Juliana dos Santos, Laís Amaral, Laura Vinci, Lucas Arruda, Lucia Laguna, Luísa Matsushita, Luiz Aquila, Luiz Zerbini, Lygia Pape, Manoela Medeiros, Maria Klabin, Maria Martins, Marina Hachem, Marina Perez Simão, Marina Rheingantz, Mauro Restiffe, Mika Takahashi, Noara Quintana, Patrícia Leite, Paula Siebra, Paulo Nimer Pjota, Rebecca Watson Horn, Renata Leoa, Roberto Burle Marx, Rodrigo Torres, Rubem Valentim, Sandra Cinto, Sofia Loeb, Tamar Guimarães e Kasper Akhøj, Tatiana Chalhoub, Thalita Hamaoui, Tomie Ohtake, Tunga, Vik Muniz, Vivian Caccuri e Zé Tepedino.</p>
+<p class="src">Fontes: <a href="https://www.aberto.art/pt-BR/exposicoes/aberto-6" target="_blank" rel="noopener">site da ABERTO</a>, <a href="https://forbes.com.br/forbes-life/2026/12/aberto6-no-sitio-burle-marx-e-a-exposicao-imperdivel-do-verao-no-rio-de-janeiro/" target="_blank" rel="noopener">Forbes</a> e <a href="https://elle.com.br/cultura/sitio-burle-marx" target="_blank" rel="noopener">Elle</a>.</p>
+</section>
+</main>
+<script>
+{
+const LIVE=/*LIVE*/true;
+const D={"G":{"estrada":[[-23.021044,-43.546364],[-23.021223,-43.546458],[-23.021377,-43.546478],[-23.021833,-43.546491],[-23.021941,-43.546522],[-23.022105,-43.546599],[-23.022783,-43.547027],[-23.023097,-43.547231],[-23.023313,-43.547438],[-23.023652,-43.547958],[-23.024044,-43.54851],[-23.024352,-43.549013]],"estradaN":[[-23.018763,-43.544225],[-23.019404,-43.544515],[-23.019997,-43.545105],[-23.020688,-43.546017]],"roads":[[[-23.022928,-43.547053],[-23.022968,-43.546986],[-23.022993,-43.546896],[-23.022993,-43.546795],[-23.022956,-43.546694],[-23.022888,-43.546607],[-23.02261,-43.54638],[-23.022354,-43.546091],[-23.022222,-43.545931],[-23.022126,-43.545808],[-23.021812,-43.545536]],[[-23.021833,-43.546414],[-23.022105,-43.546056],[-23.022222,-43.545935],[-23.02229,-43.545872],[-23.022404,-43.545831],[-23.022657,-43.545861],[-23.022835,-43.545932],[-23.022906,-43.545939],[-23.022925,-43.545922],[-23.022925,-43.545875],[-23.022869,-43.545788],[-23.022777,-43.545667],[-23.022715,-43.545506],[-23.022691,-43.545426],[-23.022678,-43.545359],[-23.022678,-43.545285],[-23.022734,-43.545051],[-23.022792,-43.544943],[-23.022888,-43.54487],[-23.022983,-43.544823],[-23.023085,-43.544826],[-23.023298,-43.544885],[-23.023421,-43.544895],[-23.023514,-43.544868],[-23.023693,-43.544805],[-23.0238,-43.544755],[-23.023899,-43.544748],[-23.024029,-43.544768],[-23.024164,-43.544776],[-23.02425,-43.544797],[-23.024765,-43.544954],[-23.02491,-43.544987],[-23.025055,-43.545098],[-23.025151,-43.545105],[-23.025052,-43.544914],[-23.02496,-43.544766],[-23.024883,-43.544542],[-23.024827,-43.544304],[-23.02483,-43.544136],[-23.024889,-43.543875],[-23.024963,-43.543664],[-23.02508,-43.543496],[-23.025197,-43.543373],[-23.02528,-43.543316],[-23.025428,-43.543336],[-23.025629,-43.543429]],[[-23.024022,-43.544766],[-23.024226,-43.545008],[-23.024343,-43.545276],[-23.024392,-43.545363]],[[-23.024343,-43.545276],[-23.024269,-43.545316],[-23.024198,-43.545373],[-23.02417,-43.54548],[-23.02417,-43.545567],[-23.024232,-43.545681],[-23.024309,-43.545738],[-23.024411,-43.545761],[-23.024553,-43.545765],[-23.024534,-43.545705]]],"paths":[[[-23.022734,-43.54551],[-23.02278,-43.545513],[-23.022829,-43.54554],[-23.022845,-43.545526],[-23.022854,-43.54548],[-23.022854,-43.545409],[-23.022876,-43.545399],[-23.022922,-43.545429],[-23.023005,-43.545406],[-23.023061,-43.545386]],[[-23.023008,-43.546862],[-23.023039,-43.546869],[-23.023079,-43.546906],[-23.02311,-43.546959],[-23.023174,-43.546969],[-23.023236,-43.546986],[-23.02327,-43.547033],[-23.023322,-43.54703],[-23.023369,-43.546952],[-23.023415,-43.546949],[-23.02344,-43.546922],[-23.023412,-43.546882],[-23.023353,-43.546845],[-23.023304,-43.546812],[-23.023252,-43.546835],[-23.023174,-43.546829],[-23.023097,-43.546808],[-23.023008,-43.546798]]],"water":[[[-23.02306,-43.546899],[-23.023051,-43.546865],[-23.023076,-43.546842],[-23.023144,-43.546849],[-23.023174,-43.546892],[-23.023144,-43.546939],[-23.023107,-43.546942]],[[-23.023267,-43.546909],[-23.023258,-43.546869],[-23.023273,-43.546832],[-23.023329,-43.546835],[-23.023412,-43.546882],[-23.023415,-43.546922],[-23.023335,-43.546929]],[[-23.023295,-43.546778],[-23.023289,-43.546711],[-23.023341,-43.546694],[-23.023443,-43.546728],[-23.023477,-43.546745],[-23.023532,-43.546835],[-23.023504,-43.546889],[-23.023412,-43.546855]],[[-23.022925,-43.545029],[-23.022922,-43.545002],[-23.022894,-43.544999],[-23.022891,-43.544952],[-23.022959,-43.544942],[-23.022965,-43.544999],[-23.022952,-43.545026]],[[-23.023677,-43.544894],[-23.023689,-43.544857],[-23.023735,-43.544827],[-23.023859,-43.54481],[-23.02393,-43.54486],[-23.023859,-43.544957],[-23.023813,-43.544971]]],"streams":[[[-23.023125,-43.547177],[-23.023162,-43.547053],[-23.023242,-43.546902],[-23.023295,-43.546617],[-23.023375,-43.546282],[-23.023471,-43.546065],[-23.023517,-43.54587],[-23.023622,-43.545921],[-23.023736,-43.545884],[-23.023884,-43.545683],[-23.023958,-43.545488],[-23.024044,-43.545301],[-23.024127,-43.54523],[-23.024269,-43.54519],[-23.024374,-43.545142],[-23.024488,-43.545142],[-23.02462,-43.545225],[-23.024762,-43.545343],[-23.024923,-43.54544],[-23.02508,-43.545517],[-23.025373,-43.54551]],[[-23.023686,-43.544801],[-23.023545,-43.54458],[-23.023378,-43.544543],[-23.023252,-43.544456],[-23.023073,-43.544406],[-23.022737,-43.544239],[-23.022484,-43.544051]],[[-23.023859,-43.544818],[-23.023933,-43.544537],[-23.023998,-43.544386],[-23.024019,-43.544215],[-23.02414,-43.544051]]],"bed":[[-23.022983,-43.545388],[-23.022934,-43.54526],[-23.022922,-43.545187],[-23.022937,-43.545029],[-23.022959,-43.545026],[-23.022971,-43.544942],[-23.022989,-43.544959],[-23.022989,-43.545076],[-23.022974,-43.54516],[-23.022952,-43.545193],[-23.022965,-43.545244],[-23.022996,-43.545267],[-23.02302,-43.545378]],"b":{"adm":[[-23.022142,-43.54613],[-23.022206,-43.546052],[-23.022438,-43.546314],[-23.022333,-43.546424],[-23.022283,-43.546374],[-23.022327,-43.546331]],"pedra":[[-23.021728,-43.545808],[-23.021778,-43.545711],[-23.021892,-43.545788],[-23.021812,-43.545875]],"capela":[[-23.0231,-43.545411],[-23.023079,-43.545324],[-23.023344,-43.545244],[-23.023369,-43.545331]],"loggia":[[-23.02323,-43.545271],[-23.023208,-43.545167],[-23.023282,-43.54515],[-23.023304,-43.54525]],"casa":[[-23.023033,-43.545214],[-23.022983,-43.544855],[-23.023107,-43.544838],[-23.023125,-43.544982],[-23.023181,-43.544972],[-23.023221,-43.545167],[-23.023178,-43.545187]],"cozinha":[[-23.023353,-43.54516],[-23.023329,-43.545053],[-23.023369,-43.545023],[-23.023467,-43.545016],[-23.023501,-43.544999],[-23.023643,-43.544986],[-23.023668,-43.545203],[-23.023535,-43.545217],[-23.023492,-43.545143]],"atelie":[[-23.024411,-43.545651],[-23.024349,-43.545393],[-23.024386,-43.545363],[-23.024454,-43.545363],[-23.024454,-43.545329],[-23.024509,-43.545312],[-23.024531,-43.545363],[-23.024571,-43.545349],[-23.024636,-43.54557],[-23.024534,-43.545597],[-23.024534,-43.545621]]},"nur":[[[-23.022505,-43.546001],[-23.022536,-43.545904],[-23.023144,-43.546168],[-23.023097,-43.546286]],[[-23.020747,-43.546017],[-23.021044,-43.546307],[-23.021278,-43.546398],[-23.021741,-43.546408],[-23.021886,-43.546237],[-23.021571,-43.546016],[-23.021488,-43.545892],[-23.021685,-43.545617],[-23.021519,-43.545453],[-23.021676,-43.545285],[-23.02187,-43.54551],[-23.022012,-43.54564],[-23.022172,-43.545801],[-23.022345,-43.545603],[-23.022049,-43.545235],[-23.021913,-43.544957],[-23.021809,-43.544732],[-23.021448,-43.545158]]],"prop":[[-23.020747,-43.546017],[-23.021804,-43.54473],[-23.023354,-43.542959],[-23.025921,-43.540385],[-23.027106,-43.540385],[-23.027106,-43.543925],[-23.026247,-43.544708],[-23.025033,-43.545749],[-23.023749,-43.546822],[-23.023285,-43.547305],[-23.022564,-43.546822],[-23.021824,-43.546479],[-23.021182,-43.546446]]},"P":{"adm":[-23.022288,-43.546271],"pedra":[-23.021802,-43.545795],"graziela":[-23.021525,-43.546193],"mee":[-23.02282,-43.546091],"rua":[-23.022777,-43.545667],"escada":[-23.022863,-43.545406],"capela":[-23.023223,-43.545327],"loggia":[-23.023256,-43.545209],"casa":[-23.023088,-43.545026],"agua":[-23.022931,-43.544982],"velozias":[-23.023255,-43.545053],"cozinha":[-23.023484,-43.545089],"lagoalto":[-23.023795,-43.544882],"atelie":[-23.024488,-43.545446],"lagos":[-23.023267,-43.546835],"portao":[-23.022937,-43.547043]}};
+const S={site:['Site do Sítio','https://sitioburlemarx.org/en/spaces/'],role:['Rolé Carioca','https://rolecarioca.com.br/roteiro/67/sitio-burle-marx.html'],uni:['artigo da Unicamp','https://periodicos.sbu.unicamp.br/ojs/index.php/mod/article/download/8662264/23403/83843'],ufrj:['artigo da UFRJ','https://revistas.ufrj.br/index.php/aigeo/article/download/6913/5480/13672'],folh:['folheto do Iphan','https://www.gov.br/iphan/pt-br/assuntos/noticias/sitio-roberto-burle-marx-recebe-titulo-de-patrimonio-mundial-da-unesco/Folheto_SRBM_270721_paisagemcultural.pdf'],em:['Estado de Minas','https://www.em.com.br/app/noticia/turismo/2021/10/19/interna_turismo,1314966/patrimonio-mundial-com-paisagem-de-mestre-e-opcao-de-contemplacao-no-rio.shtml'],ico:['avaliação do Icomos para a Unesco','https://whc.unesco.org/document/189242'],forb:['Forbes','https://forbes.com.br/forbes-life/2026/12/aberto6-no-sitio-burle-marx-e-a-exposicao-imperdivel-do-verao-no-rio-de-janeiro/'],rel:['relatório de conservação de 2023','https://whc.unesco.org/document/205429'],elle:['Elle','https://elle.com.br/cultura/sitio-burle-marx']};
+const P=[
+{k:'adm',n:'Prédio da Administração',s:'Recepção e começo da visita',
+ o:'O primeiro prédio depois do portão. É daqui que costumam sair as visitas guiadas.',
+ h:['Roberto Burle Marx (1909 a 1994) foi o paisagista que levou plantas tropicais brasileiras para os jardins modernos, numa época em que o gosto era por roseiras e buxinhos europeus. Em 1949 ele e o irmão Guilherme Siegfried compraram este terreno para abrigar a coleção de plantas dele, hoje com cerca de 3.500 espécies.','Em 1985 ele doou tudo ao governo federal, com a condição de continuar morando aqui. O prédio veio depois da doação: projeto de Ary Garcia Roza, de 1989, inaugurado em maio de 1992, com auditório e biblioteca.'],
+ r:['O caminho inteiro tem uns 1.800 metros e sobe 45. Vá com calma.','Em 2021 a Unesco declarou o Sítio Patrimônio Mundial, na categoria de paisagem cultural.'],f:['site','role','uni']},
+{k:'pedra',n:'Casa de Pedra',s:'A casa de fim de semana do irmão',
+ o:'Casinha quadrada, com paredes de blocos de pedra, telhado de telha e varanda na lateral.',
+ h:['Guilherme Siegfried Marx desenhou a casa e a construiu entre 1957 e 1958, para passar os fins de semana. São cerca de 107 metros quadrados: sala, cozinha, dois quartos e banheiro.','Em 1985 virou o centro administrativo do Sítio. Hoje a equipe técnica trabalha nela, então aprecie por fora.'],
+ r:['A jurema, árvore plantada bem na frente.','A pedra aparente nas paredes. Ela volta em várias construções daqui.'],f:['site','role']},
+{k:'graziela',n:'Sombral Graziela Barroso',s:'Viveiro de plantas de sombra',ap:'O viveiro é grande. O número marca o trecho mais perto da estrada, não uma entrada.',
+ o:'Um sombral é um viveiro coberto, que filtra o sol para plantas acostumadas ao chão da mata.',
+ h:['Era aqui que as plantas trazidas das expedições se adaptavam e eram multiplicadas. O sombral guarda parte da coleção de aráceas, a família dos antúrios e filodendros.','O nome homenageia uma amiga de Burle Marx, Graziela Maciel Barroso (1912 a 2003). Em 1946 ela foi a primeira mulher a concorrer a uma vaga de naturalista no Jardim Botânico do Rio, e depois passou mais de cinquenta anos formando botânicos.','Uma tempestade em 2019 danificou a estrutura de metal. No relatório enviado à Unesco em 2023 ela ainda estava em restauro, então parte do viveiro pode estar fechada.'],
+ r:['Folhas da mesma família com tamanhos, recortes e brilhos bem diferentes.','Como a luz muda quando você sai do sol e chega à sombra.'],f:['site','role','rel']},
+{k:'mee',n:'Sombral Margaret Mee',s:'Antúrios e bromélias',
+ o:'Viveiro comprido, com antúrios em vasos e canteiros e uma coleção de bromélias numa das laterais.',
+ h:['Margaret Mee (1909 a 1988) era uma ilustradora inglesa que se mudou para o Brasil em 1952. Ela viajava pela Amazônia e pintava as plantas ali mesmo, no lugar onde cresciam.','Burle Marx, amigo próximo, deu o nome dela a este sombral. O Sítio tem 18 aquarelas originais da artista.'],
+ r:['O centro das bromélias, que em muitas espécies junta água da chuva.','Escolha uma folha e tente ver a planta como quem vai desenhá-la: contorno, nervura, cor.'],f:['site','role']},
+{k:'rua',n:'Rua da subida',s:'Paus-ferros, figueira e palmeiras',ap:'O artigo da Unicamp descreve estas árvores no caminho entre a administração e a capela, sem dizer o ponto de cada uma.',
+ o:'O trecho que sobe da administração para a capela já é jardim. A rua leva o nome de Guilherme Siegfried, o irmão que comprou o Sítio com Burle Marx.',
+ h:['Os paus-ferros, árvores altas da Mata Atlântica, fazem a sombra do caminho. Na mesma subida há uma figueira-da-índia de tronco largo, com raízes que correm pelo chão.','Um dos canteiros tem a Heliconia burle-marxii, planta batizada em homenagem a ele. No alto do morro aparecem as palmeiras imperiais.'],
+ r:['O tronco do pau-ferro, liso e manchado como camuflagem.','As raízes da figueira, que parecem esculturas.','A capela lá em cima, que vai aparecendo entre as folhas.'],f:['uni']},
+{k:'escada',n:'Subida da capela',s:'Escada de pedra e jardim de encosta',
+ o:'A trilha com degraus sobe a encosta até a capela, entre rochas e plantas que aguentam sol forte.',
+ h:['Burle Marx acrescentou aqui escadas, muros de arrimo e totens de pedra. Boa parte da pedra lavrada do Sítio veio de demolições no Rio.','Os canteiros da encosta têm agaves e eufórbias, plantas que guardam água. Perto da casa ele plantou direto sobre o granito, com bromélias, antúrios e velózias.'],
+ r:['As marcas de ferramenta nos blocos: cada um já foi parte de outro prédio.','Plantas crescendo em fendas da rocha, quase sem terra.','Cuidado com os degraus, sobretudo se choveu. A rua também leva até lá em cima.'],f:['ufrj','uni']},
+{k:'capela',n:'Capela de Santo Antônio da Bica',s:'Do fim do século 18, sobre ruínas do 17',
+ o:'Uma capela pequena, branca e quase sem enfeite, que deu ao Sítio o seu nome antigo: Santo Antônio da Bica.',
+ h:['A primeira capela é do século 17. Tropas francesas a destruíram em 1710, durante uma invasão ao Rio, e a atual foi erguida no fim do século 18 sobre as ruínas.','Quando Burle Marx chegou, ela estava muito estragada. A restauração, nos anos 1970, teve a ajuda dos arquitetos Lúcio Costa, autor do plano de Brasília, e Carlos Leão. A comunidade ainda usa a capela para missas e para a procissão de Santo Antônio, em 13 de junho.'],
+ r:['O contraste entre a parede lisa e o jardim cheio em volta.','A vista para baixo, no caminho por onde você subiu.'],
+ a:'Lucas Arruda: três pinturas, uma instalação e um bronze, técnica que ele mostra pela primeira vez.',f:['site','uni','forb']},
+{k:'loggia',n:'Loggia',s:'O primeiro ateliê',
+ o:'Loggia é uma galeria coberta, aberta de um lado. Esta tem cinco arcos de granito vindos de demolições.',
+ h:['Fica entre a capela e a casa, e foi o primeiro ateliê de Burle Marx no Sítio. Ele pintava tecidos na grande mesa de pedra.','O painel de azulejos azuis é dele, de 1967. Os lustres de ferro, cobertos com arranjos de plantas secas, também são ideia dele, e o Iphan, órgão federal que cuida do Sítio, manteve o costume.'],
+ r:['Fique em silêncio um instante: dá para ouvir a água caindo.','O jardim visto pelos arcos, como se cada um fosse uma moldura.'],
+ a:'Adriana Varejão: telas novas de superfície rachada, em laranja e verde, feitas para conversar com o painel azul de Burle Marx.',f:['site','uni','role','em','forb','elle']},
+{k:'casa',n:'Casa de Roberto',s:'Onde ele morou de 1973 a 1994',
+ o:'Casa térrea de paredes brancas, com portas e janelas azuis. Ele a aumentou aos poucos, durante quarenta anos.',
+ h:['Era uma casa de fazenda em mau estado. Nos anos 1950 veio a sala de música, com um teto de madeira copiado de um sobrado do século 18 em Ouro Preto. Nos anos 1980 ele comprou a porta de uma igreja demolida e construiu uma sala inteira para recebê-la: a sala das cerâmicas.','O acervo do Sítio passa de 3 mil peças. Há santos, conchas, cristais, arte pré-colombiana, pinturas da escola de Cusco e bonecas de barro do Vale do Jequitinhonha.'],
+ r:['Na varanda, as carrancas: figuras de proa dos barcos do rio São Francisco.','Os objetos do dia a dia. Óculos, roupas e sapatos dele continuam na casa.','A mistura: peça cara e peça de feira têm o mesmo lugar de honra.'],
+ a:'Residência é um dos quatro núcleos. Procure a instalação de naufrágio de Sandra Cinto, num aquário desativado; “Gamboa IV”, de Beatriz Milhazes; e, num quarto, as pinturas de Maria Klabin com Burle Marx e seus sapatos. Há ainda Rubem Valentim, Maria Martins, Antonio Tarsis, Dalton Paula e Mauro Restiffe. As obras ficam em cavaletes porque as paredes são tombadas.',f:['site','em','role','forb','elle']},
+{k:'agua',n:'Jardim aquático',s:'O espelho d’água da varanda',ap:'O mapa registra a água na frente da casa, sem dar nome ao jardim.',
+ o:'Um tanque com plantas aquáticas diante da varanda, preso por um muro feito de blocos e colunas de granito.',
+ h:['As pedras são de prédios demolidos. Burle Marx as montou fora de ordem, com cheios e vazios, como quem faz uma escultura. É esse muro que sustenta o espelho d’água.','Quem está na varanda vê primeiro este jardim, e só depois o resto da paisagem.'],
+ r:['O reflexo das folhas na água, que muda a cada passo.','Restos de janelas, colunas e soleiras no meio do muro.'],f:['uni','ufrj']},
+{k:'velozias',n:'Canteiros das velózias',s:'Coleção rara, atrás da casa',ap:'Posição estimada: as fontes dizem “atrás da casa, no caminho da Cozinha de Pedra”.',
+ o:'A velózia, ou canela-de-ema, é uma planta de serra: tronco seco e fibroso, tufo de folhas na ponta.',
+ h:['Muitas plantas do Sítio vieram de expedições pelo Brasil. Aqui as velózias tomaram o lugar de canteiros ornamentais mais antigos. O projeto Rolé Carioca descreve a coleção daqui como a maior do mundo.','Ele ia atrás de plantas que ninguém usava em jardim. O número de espécies que encontrou varia conforme a fonte, de mais de 30 a cerca de 50, e várias levam o nome dele.'],
+ r:['Os troncos, feitos de camadas de folhas velhas.','Quanto espaço há entre as plantas: aqui o desenho é o da forma de cada uma.'],f:['uni','role']},
+{k:'cozinha',n:'Cozinha de Pedra',s:'O salão das festas',ap:'O OpenStreetMap mostra uma construção com água sobre a laje, sem o nome. Os artigos da Unicamp e da UFRJ descrevem a Cozinha de Pedra atrás da Loggia, com água caindo da laje, o que bate com ela.',
+ o:'Apesar do nome, é um salão de festas aberto para o jardim, de pedra e concreto.',
+ h:['Os arquitetos Rubem Breitman e Haroldo Barroso Beltrão ganharam com ele um prêmio do Instituto dos Arquitetos do Brasil, em 1963. As paredes usam pedra de demolição, e o painel de cerâmica é de Burle Marx.','Os almoços daqui ficaram famosos. Quem os organizava era Burle Marx, com Cleofas César da Silva.'],
+ r:['A água que cai da laje, e as listras de luz que o pergolado desenha no chão.','O jogo de luz e sombra entre a parte fechada e a aberta.','O grande painel vermelho de Burle Marx.'],
+ a:'Um dos quatro núcleos: escultura suspensa de Tomie Ohtake, obras de Paulo Nimer Pjota inspiradas nas peças pré-colombianas da casa, pigmentos de flores de Juliana dos Santos, telas de mosquiteiro de Vivian Caccuri que desenham o som de uma entrevista de Burle Marx, e uma obra que Lucia Laguna escolheu pouco antes de morrer.',f:['site','uni','ufrj','role','forb','elle']},
+{k:'lagoalto',n:'Lago do caminho do Ateliê',s:'Água do reservatório do morro',
+ o:'Um lago à beira da rua que liga a casa ao Ateliê. O nome é só deste guia: as fontes não batizam os lagos.',
+ h:['O Sítio tem seis ou sete lagos artificiais, conforme a fonte. A água vem de um reservatório no morro, feito nos anos 1950.','Em volta da água Burle Marx juntou pedra lavrada e plantas que vivem sobre rocha, como as bromélias.'],
+ r:['Onde termina o jardim e começa a mata. Acima dos 100 metros de altitude a floresta é nativa e não foi ajardinada.','Os grandes grupos de uma planta só, uma marca do trabalho dele.'],f:['ufrj','ico','rel']},
+{k:'atelie',n:'Ateliê',s:'O último projeto, no alto do terreno',
+ o:'Uma fachada antiga de pedra, com arcos, na frente de um prédio moderno de concreto.',
+ h:['Nos anos 1970, a conselho de Lúcio Costa, Burle Marx comprou a fachada de um prédio demolido na rua de São Bento, no Centro do Rio. Ela esperou cerca de dez anos até ser remontada, pedra por pedra. O arquiteto Acácio Gil Borsoi projetou atrás dela três níveis e um grande salão com luz vinda do teto. Janete Costa cuidou do interior.','O prédio ficou pronto pouco antes da morte dele, em 1994. Hoje recebe cursos, concertos e exposições.'],
+ r:['O encontro da pedra antiga com o concreto. Alguns arcos foram completados com peças novas.','As palmeiras do jardim em volta, uma das coleções do Sítio.','A grande tapeçaria e as pinturas feitas para este salão.'],
+ a:'Um dos quatro núcleos. Lauro Cavalcanti conta a trajetória de Burle Marx por cinco cidades (São Paulo, Rio, Recife, Caracas e Berlim) e seis pessoas que o formaram. Há uma escultura de vidro de Murano desenhada por ele, uma obra de Vik Muniz inspirada no jardim do Palácio Capanema e um desenho recente de Luiz Aquila.',f:['site','uni','ufrj','folh','forb']},
+{k:'lagos',n:'Lagos da entrada',s:'Ninfeias, para ver na chegada ou na saída',ap:'São três lagos juntos. O número marca o meio da trilha que passa entre eles.',
+ o:'Três lagos perto do portão, com uma trilha em volta e a coleção de ninfeias, as plantas de folha redonda que boiam.',
+ h:['Ficam na parte baixa do terreno e combinam com o fim da visita, na descida. O riacho que vem do alto passa entre os lagos.','Uma reportagem do Estado de Minas conta que as cinzas do cantor Renato Russo foram espalhadas num dos lagos do Sítio, sem dizer com clareza qual.'],
+ r:['As flores das ninfeias, que abrem e fecham ao longo do dia.','O reflexo das palmeiras e da mata na água.'],f:['folh','em','ico']}
+];
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const la0=-23.0230,lo0=-43.5459,kx=111320*Math.cos(la0*Math.PI/180),ky=110750;
+const xy=([a,o])=>[(o-lo0)*kx,(la0-a)*ky];
+P.forEach(p=>{p.ll=D.P[p.k];p.m=xy(p.ll)});
+const pts=a=>a.map(q=>xy(q).map(v=>v.toFixed(1)).join()).join(' ');
+const G=D.G,poly=(a,f,x='')=>`<polygon points="${pts(a)}" fill="${f}" ${x}/>`,line=(a,c,w,x='')=>`<polyline points="${pts(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+$('g').innerHTML='<rect x="-900" y="-900" width="1800" height="1800" fill="#e7e3d6"/>'
++poly(G.prop,'#a9d18e')+G.nur.map(a=>poly(a,'#5da35b')).join('')+poly(G.bed,'#f0cf55')
++G.streams.map(a=>line(a,'#5b98e6',2)).join('')+G.water.map(a=>poly(a,'#1c62c9','stroke="#1c62c9" stroke-width="1.5" stroke-linejoin="round"')).join('')
++line(G.estrada,'#fff',13)+line(G.estrada,'#cfc8b4',10)+G.roads.map(a=>line(a,'#fffbea',5)).join('')
++G.paths.map(a=>line(a,'#8a3a1c',1.6,'stroke-dasharray="1.5 2.6"')).join('')
++Object.values(G.b).map(a=>poly(a,'#d9512c','stroke="#fff" stroke-width=".9" stroke-linejoin="round"')).join('');
+const map=$('map');let W=0,H=0,z=1,cx=0,cy=0,cur=0,you=null,placing=false,seen=new Set,watch=null,follow=true,anim=0;
+try{const s=JSON.parse(localStorage.getItem('srbm')||'{}'),mv=i=>s.v||i<4?i:i+1;s.cur=mv(s.cur|0);s.seen=(s.seen||[]).map(mv);cur=Math.min(P.length-1,Math.max(0,s.cur|0));seen=new Set(s.seen||[])}catch{}
+const save=()=>{try{localStorage.setItem('srbm',JSON.stringify({v:2,cur,seen:[...seen]}))}catch{}};
+const pins=P.map((p,i)=>{const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',(i+1)+', '+p.n);const n=document.createElement('b');n.textContent=i+1;b.append(n);b.onclick=()=>{if(!moved&&!placing)go(i)};$('pins').append(b);return b});
+const scr=([x,y])=>[(x-cx)*z+W/2,(y-cy)*z+H/2];
+function draw(){
+ $('g').setAttribute('transform',`translate(${W/2-cx*z} ${H/2-cy*z}) scale(${z})`);
+ const t=P.map(p=>scr(p.m)),q=t.map(a=>[...a]);
+ for(let n=0;n<60;n++){let hit=0;for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){const need=i===cur||j===cur?39:33;let dx=q[j][0]-q[i][0],dy=q[j][1]-q[i][1],d=Math.hypot(dx,dy)||.1;if(d<need){hit=1;const k=(need-d)/2/d;const wi=i===cur?.2:1,wj=j===cur?.2:1;q[i][0]-=dx*k*wi;q[i][1]-=dy*k*wi;q[j][0]+=dx*k*wj;q[j][1]+=dy*k*wj}}if(!hit)break}
+ let o='';
+ q.forEach((a,i)=>{pins[i].style.transform=`translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`;pins[i].setAttribute('aria-current',i===cur);pins[i].classList.toggle('seen',seen.has(i)&&i!==cur);
+  if(Math.hypot(a[0]-t[i][0],a[1]-t[i][1])>5)o+=`<line x1="${t[i][0]}" y1="${t[i][1]}" x2="${a[0]}" y2="${a[1]}" stroke="#10261c" stroke-width="2"/><circle cx="${t[i][0]}" cy="${t[i][1]}" r="3.5" fill="#10261c" stroke="#fff"/>`});
+ if(you){const s=scr(you.m);if(you.acc)o+=`<circle cx="${s[0]}" cy="${s[1]}" r="${you.acc*z}" fill="#1c62c9" fill-opacity=".16"/>`;o+=`<circle cx="${s[0]}" cy="${s[1]}" r="11" fill="#1c62c9" stroke="#fff" stroke-width="4"/>`}
+ $('ov').innerHTML=o}
+const clamp=()=>{z=Math.min(9,Math.max(.6,z));cx=Math.min(260,Math.max(-260,cx));cy=Math.min(290,Math.max(-260,cy))};
+function to(x,y,nz){cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion:reduce)').matches){cx=x;cy=y;z=nz;clamp();return draw()}
+ const a=[cx,cy,z],t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/380)),e=1-(1-k)**3;cx=a[0]+(x-a[0])*e;cy=a[1]+(y-a[1])*e;z=a[2]+(nz-a[2])*e;draw();if(k<1)anim=requestAnimationFrame(f)})(t0)}
+function fit(){const X=P.map(p=>p.m[0]),Y=P.map(p=>p.m[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);to((a+b)/2+8,(c+d)/2,Math.min((W-110)/(b-a),(H-60)/(d-c)))}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),dir=(a,b)=>['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'][Math.round((Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI+360)%360/45)%8];
+const fm=d=>d<1000?Math.max(5,Math.round(d/5)*5)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
+const where=p=>you?`Você está a ${fm(dist(you.m,p.m))} daqui, em linha reta. Siga para o ${dir(you.m,p.m)}.`:'';
+let speak=null,stop=null,talking=false;
+function card(){const p=P[cur],[a,o]=p.ll,c=$('card');
+ c.innerHTML=`<div class="top"><span class="num">${cur+1}</span><div><h2>${p.n}</h2><p class="meta">${p.s}</p></div></div>
+ <p class="meta" id="far">${where(p)}</p>
+ <div class="acts"><button id="talk" ${speak?'':'hidden'}>${talking?'Parar':'Ouvir'}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${a},${o}">Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=${a},${o}&q=${encodeURIComponent(p.n)}">Mapas da Apple</a></div>
+ <p class="lead">${p.o}</p>${p.h.map(t=>`<p>${t}</p>`).join('')}
+ <div class="look"><h3>Repare</h3><ul>${p.r.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ ${p.a?`<div class="art"><h3>Na mostra ABERTO 6</h3><p>${p.a}</p></div>`:''}
+ ${p.ap?`<p class="src"><b>Posição aproximada.</b> ${p.ap}</p>`:''}
+ <p class="src">Fontes: ${p.f.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(', ')}. Posição: OpenStreetMap.</p>`;
+ c.scrollTop=0;$('talk').onclick=()=>{if(talking){stop();return}talking=true;$('talk').textContent='Parar';speak([p.n+'. '+p.o,...p.h,'Repare. '+p.r.join(' '),...(p.a?['Na mostra ABERTO seis. '+p.a]:[])]).catch(()=>{}).then(()=>{talking=false;const t=$('talk');if(t)t.textContent='Ouvir'})};
+ $('prev').disabled=!cur;$('prev').style.opacity=cur?1:.4;$('next').textContent=cur<P.length-1?`Próximo: ${P[cur+1].n}`:'Recomeçar'}
+function go(i,move=true){if(talking&&stop)stop();cur=i;seen.add(i);save();show('Map');card();if(move)to(P[i].m[0],P[i].m[1],Math.max(z,3.4));else draw()}
+$('prev').onclick=()=>cur&&go(cur-1);$('next').onclick=()=>go((cur+1)%P.length);
+function list(){const r=P.map((p,i)=>[p,i]);if(you)r.sort((a,b)=>dist(you.m,a[0].m)-dist(you.m,b[0].m));
+ $('pList').innerHTML=`<h2>${you?'Do mais perto ao mais longe':'Os 15 pontos, em ordem de caminhada'}</h2><div>${r.map(([p,i])=>`<button class="row" data-i="${i}"><span class="num">${i+1}</span><span>${p.n}<small>${p.s}</small></span><small>${you?fm(dist(you.m,p.m)):seen.has(i)?'visto':''}</small></button>`).join('')}</div>
+ <h3>De onde vêm as posições</h3><p>O desenho e as posições foram lidos do <a href="https://www.openstreetmap.org/#map=18/-23.0230/-43.5459" target="_blank" rel="noopener">OpenStreetMap</a>, um mapa aberto feito por voluntários. Seis são aproximadas: Sombral Graziela Barroso, Rua da subida, Jardim aquático, Canteiros das velózias, Cozinha de Pedra e Lagos da entrada. A ficha de cada uma explica por quê.</p>
+ <h3>Durante a mostra</h3><p>A ordem é uma sugestão deste guia. Se a ABERTO 6 tiver um caminho marcado, siga as placas e abra aqui o ponto onde estiver.</p><p class="src">Versão de 30/12/2026, 13h58. Guia independente, feito para uma visita; não é um site oficial do Sítio nem do Iphan.</p>`}
+function artRows(){$('artRows').innerHTML=P.map((p,i)=>p.a?`<button class="row" data-i="${i}"><span class="num">${i+1}</span><span>${p.n}<small>${p.a}</small></span><small></small></button>`:'').join('')}
+for(const i of['pList','pArt'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+function show(v){for(const k of['List','Art'])$('p'+k).hidden=k!==v;for(const k of['Map','List','Art'])$('t'+k).setAttribute('aria-pressed',k===v);if(v==='List')list()}
+for(const k of['Map','List','Art'])$('t'+k).onclick=()=>show(k);
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+function setYou(m,acc){you={m,acc};const n=P.map((p,i)=>[dist(m,p.m),i]).sort((a,b)=>a[0]-b[0])[0];
+ if(n[0]>1500)say(`Você está a ${fm(n[0])} do Sítio. O guia por posição começa quando chegar.`);
+ else say(`Mais perto de você: ${P[n[1]].n}, a ${fm(n[0])}.`);
+ if($('far'))$('far').textContent=where(P[cur]);if(!$('pList').hidden)list();draw();return n}
+// posição: GPS ao vivo na versão hospedada; toque no mapa na versão do Claude
+if(LIVE){const b=$('here');b.textContent='Minha posição';let auto=-1;b.onclick=()=>{
+  if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;you=null;b.setAttribute('aria-pressed',false);say('');card();draw();return}
+  if(!navigator.geolocation){say('Este navegador não oferece localização.');return}
+  say('Procurando o sinal do GPS…');b.setAttribute('aria-pressed',true);let first=true;
+  watch=navigator.geolocation.watchPosition(p=>{const m=xy([p.coords.latitude,p.coords.longitude]),n=setYou(m,p.coords.accuracy);
+   if(first&&n[0]<1500){to(m[0],m[1],Math.max(z,2.6));first=false}
+   if(n[0]<18&&p.coords.accuracy<30&&auto!==n[1]&&n[1]!==cur&&!talking){auto=n[1];go(n[1],false)}},
+   e=>{say(e.code===1?'A localização está bloqueada. Libere nos ajustes do navegador e toque de novo.':'O GPS não respondeu. Tente em um lugar mais aberto.');if(e.code===1){navigator.geolocation.clearWatch(watch);watch=null;b.setAttribute('aria-pressed',false)}},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
+else{const b=$('here');b.textContent='Marcar onde estou';b.onclick=()=>{placing=!placing;b.setAttribute('aria-pressed',placing);b.textContent=placing?'Cancelar':'Marcar onde estou';say(placing?'Toque no mapa no lugar onde você está.':'')}}
+// gestos
+const T=new Map;let moved=false,last=null,down=null;
+map.addEventListener('pointerdown',e=>{if(e.target.closest('#ctl,#here,#osm'))return;cancelAnimationFrame(anim);T.set(e.pointerId,[e.clientX,e.clientY]);last=null;if(T.size===1){moved=false;down=[e.clientX,e.clientY]}});
+addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,[e.clientX,e.clientY]);const v=[...T.values()],r=map.getBoundingClientRect();
+ const m=v.length>1?[(v[0][0]+v[1][0])/2,(v[0][1]+v[1][1])/2]:v[0],d=v.length>1?Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]):0;
+ if(!moved&&v.length===1&&Math.hypot(m[0]-down[0],m[1]-down[1])<7)return;moved=true;
+ if(last&&last.n===v.length){if(d&&last.d)zoom(d/last.d,m[0]-r.left,m[1]-r.top);cx-=(m[0]-last.m[0])/z;cy-=(m[1]-last.m[1])/z;clamp();draw()}last={m,d,n:v.length}});
+const up=e=>{if(!T.delete(e.pointerId))return;last=null;if(placing&&!moved&&e.type==='pointerup'){const r=map.getBoundingClientRect();placing=false;$('here').setAttribute('aria-pressed',false);$('here').textContent='Marcar onde estou';const m=[(e.clientX-r.left-W/2)/z+cx,(e.clientY-r.top-H/2)/z+cy];moved=true;setYou(m)}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+function zoom(k,x=W/2,y=H/2){const a=(x-W/2)/z+cx,b=(y-H/2)/z+cy;z*=k;clamp();cx=a-(x-W/2)/z;cy=b-(y-H/2)/z;clamp();draw()}
+map.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.clientX-map.getBoundingClientRect().left,e.clientY-map.getBoundingClientRect().top)},{passive:false});
+map.addEventListener('click',()=>{setTimeout(()=>moved=false)});
+$('zin').onclick=()=>zoom(1.5);$('zout').onclick=()=>zoom(1/1.5);$('fit').onclick=fit;
+let started=false;const ro=new ResizeObserver(()=>{W=map.clientWidth;H=map.clientHeight;if(!started&&W&&H){started=true;fit()}else draw()});ro.observe(map);
+// voz
+const local=()=>{const s=window.speechSynthesis;if(!s)return;speak=L=>new Promise(r=>{s.cancel();L.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(i===L.length-1)u.onend=r;u.onerror=r;s.speak(u)})});stop=()=>s.cancel();const t=$('talk');if(t)t.hidden=false};
+if(window.claude?.use)claude.use('tts').then(t=>{if(!t)return local();speak=L=>t.speak(L.map(text=>({text,language:'pt-BR'})));stop=()=>t.stop();const b=$('talk');if(b)b.hidden=false}).catch(local);else local();
+seen.add(cur);artRows();card();
+}
+</script></body></html>
